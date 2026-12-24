@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منهاج الدارسين والإجازة ٢٠٢٦ - المستوى الثاني (التكميلي)</title>
+  <!-- خطوط عربية واضحة وأنيقة من Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --emerald-deep: #0b3b2e;
+      --emerald-mid: #145c47;
+      --emerald-light: #e6f2ed;
+      --gold: #c69a3f;
+      --gold-soft: #f5ecd7;
+      --cream: #faf6ee;
+      --surface: #ffffff;
+      --text-main: #1d2b27;
+      --text-muted: #526660;
+      --border: #dfd6c3;
+      --success-bg: #e7f6ec;
+      --success-border: #1e824c;
+      --success-text: #145a32;
+      --error-bg: #fdecec;
+      --error-border: #c0392b;
+      --error-text: #7b241c;
+      --shadow: 0 8px 24px rgba(11, 59, 46, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: var(--cream);
+      color: var(--text-main);
+      line-height: 1.75;
+      min-height: 100vh;
+      background-image: radial-gradient(rgba(198, 154, 63, 0.09) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* الترويسة العلوية */
+    header {
+      background: linear-gradient(135deg, var(--emerald-deep) 0%, var(--emerald-mid) 100%);
+      color: #fff;
+      padding: 1.75rem 1.25rem 1.5rem;
+      border-bottom: 4px solid var(--gold);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+      position: relative;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .title-group h1 {
+      font-size: clamp(1.35rem, 3vw, 2rem);
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.2px;
+    }
+
+    .title-group p {
+      font-size: 0.95rem;
+      color: #d9ebe4;
+      margin-top: 0.35rem;
+    }
+
+    .visitor-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1.5px solid var(--gold);
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #fff6dc;
+      backdrop-filter: blur(4px);
+      white-space: nowrap;
+    }
+
+    .visitor-badge .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+    }
+
+    .course-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .pill {
+      background: rgba(198, 154, 63, 0.2);
+      border: 1px solid rgba(198, 154, 63, 0.5);
+      color: #fff5d6;
+      padding: 0.28rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 500;
+    }
+
+    /* التبويبات الرئيسية */
+    .tabs-bar {
+      max-width: 1120px;
+      margin: 1.25rem auto 0;
+      padding: 0 1rem;
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      flex: 1 1 220px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      color: var(--emerald-deep);
+      padding: 0.9rem 1.25rem;
+      border-radius: var(--radius);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .tab-btn.active {
+      background: var(--emerald-deep);
+      color: #fff;
+      border-color: var(--emerald-deep);
+      box-shadow: var(--shadow);
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 1.25rem auto 3rem;
+      padding: 0 1rem;
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+      animation: fadeIn 0.28s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* أدوات التحكم في الخريطة الذهنية */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.1rem;
+      background: var(--surface);
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--emerald-light);
+      color: var(--emerald-deep);
+      border: 1px solid #b9d7ca;
+      padding: 0.45rem 0.95rem;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      background: var(--emerald-mid);
+      color: #fff;
+      border-color: var(--emerald-mid);
+    }
+
+    .btn.gold {
+      background: var(--gold-soft);
+      color: #7c5c19;
+      border-color: var(--gold);
+    }
+
+    .btn.gold:hover {
+      background: var(--gold);
+      color: #fff;
+    }
+
+    /* بطاقات الأبواب (الخريطة الذهنية) */
+    .chapter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 1.15rem;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .chapter-header {
+      width: 100%;
+      background: linear-gradient(90deg, #f6efe0 0%, #ffffff 100%);
+      border: none;
+      border-right: 6px solid var(--emerald-deep);
+      padding: 1.05rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: right;
+      transition: background 0.2s ease;
+    }
+
+    .chapter-header:hover {
+      background: linear-gradient(90deg, #efe4cc 0%, #faf8f3 100%);
+    }
+
+    .chapter-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--emerald-deep);
+    }
+
+    .chapter-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-shrink: 0;
+    }
+
+    .page-tag {
+      background: var(--gold-soft);
+      color: #795812;
+      border: 1px solid rgba(198, 154, 63, 0.55);
+      padding: 0.18rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .chevron {
+      font-size: 1rem;
+      color: var(--emerald-deep);
+      transition: transform 0.25s ease;
+    }
+
+    .chapter-card.open .chevron {
+      transform: rotate(180deg);
+    }
+
+    .chapter-body {
+      display: none;
+      padding: 1rem 1.25rem 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .chapter-card.open .chapter-body {
+      display: block;
+    }
+
+    /* شجرة العقد الفرعية */
+    .tree {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .node {
+      background: #fcfaf6;
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+    }
+
+    .node h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--emerald-deep);
+      margin-bottom: 0.45rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .node ul {
+      padding-right: 1.15rem;
+      font-size: 0.92rem;
+    }
+
+    .node li {
+      margin-bottom: 0.32rem;
+    }
+
+    .ayah {
+      font-family: 'Amiri', serif;
+      font-size: 1.14rem;
+      color: var(--emerald-deep);
+      background: var(--emerald-light);
+      padding: 0.05rem 0.45rem;
+      border-radius: 6px;
+      display: inline-block;
+      margin: 0.1rem 0.05rem;
+    }
+
+    /* بنك الأسئلة */
+    .quiz-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .stat-box .num {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--emerald-deep);
+      display: block;
+      line-height: 1.2;
+    }
+
+    .stat-box.ok .num { color: var(--success-border); }
+    .stat-box.bad .num { color: var(--error-border); }
+
+    .stat-box .label {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .progress-wrap {
+      background: #e5dcc8;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1.1rem;
+    }
+
+    .progress-fill {
+      background: linear-gradient(90deg, var(--emerald-mid), var(--gold));
+      height: 100%;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--text-main);
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active {
+      background: var(--emerald-deep);
+      color: #fff;
+      border-color: var(--emerald-deep);
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 3px 12px rgba(11, 59, 46, 0.05);
+    }
+
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .q-num {
+      background: var(--emerald-light);
+      color: var(--emerald-deep);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .q-chapter {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .q-text {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.85rem;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.6rem;
+    }
+
+    .opt-btn {
+      background: #faf8f3;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 0.7rem 0.9rem;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-align: right;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--emerald-mid);
+      background: var(--emerald-light);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .opt-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    .explanation {
+      display: none;
+      margin-top: 0.9rem;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      font-size: 0.93rem;
+      border-right: 4px solid var(--gold);
+      background: #fbf7ec;
+    }
+
+    .explanation.show {
+      display: block;
+    }
+
+    .explanation.is-correct {
+      background: var(--success-bg);
+      border-right-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .explanation.is-wrong {
+      background: var(--error-bg);
+      border-right-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-weight: 800;
+      margin-bottom: 0.3rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem 2.25rem;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 640px) {
+      .chapter-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .tree {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="title-group">
+          <h1>منهاج الدارسين والإجازة ٢٠٢٦ - المستوى الثاني (التكميلي)</h1>
+          <p>ملخص تفاعلي شامل بصيغة خريطة ذهنية وبنك أسئلة ضع دائرة مع التعليل وأرقام الصفحات</p>
+        </div>
+        <!--
+          عداد زيارات محلي (localStorage):
+          يزداد الرقم تلقائياً في كل مرة تُفتح فيها الصفحة حتى لنفس المستخدم.
+          ملاحظة: إن أردت ربطه بعداد سحابي حقيقي عند الرفع على GitHub Pages،
+          يمكنك استبدال المنطق في دالة initVisitorCounter() بسطر تضمين خدمة عداد خارجية مثل:
+          <script async src="https://api.counterapi.dev/v1/YOUR_NAMESPACE/YOUR_KEY/up"></script>
+        -->
+        <div class="visitor-badge" aria-live="polite">
+          <span class="dot"></span>
+          <span>أنت الزائر رقم <span id="visitor-count">1</span></span>
+        </div>
+      </div>
+      <div class="course-pills">
+        <span class="pill">📖 دراسة مادة التجويد (ص 77 – 164)</span>
+        <span class="pill">🧠 حفظ الأجزاء الثلاثة الأخيرة</span>
+        <span class="pill">🎙️ القراءة من سورة الكهف إلى سورة الأحقاف</span>
+        <span class="pill">📌 مطالب بمادة المستوى الأول</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs-bar" aria-label="التنقل الرئيسي">
+    <button class="tab-btn active" data-tab="mindmap">
+      🗺️ الخريطة الذهنية والشرح الشامل
+    </button>
+    <button class="tab-btn" data-tab="quiz">
+      📝 بنك الأسئلة التفاعلي (45 سؤالاً)
+    </button>
+  </nav>
+
+  <main>
+    <!-- التبويب الأول: الخريطة الذهنية -->
+    <section id="mindmap" class="panel active">
+      <div class="controls-row">
+        <div>
+          <strong style="color: var(--emerald-deep);">خريطة الدروس الأربعة</strong>
+          <span style="color: var(--text-muted); font-size: 0.9rem;"> — اضغط على أي باب لفتحه أو طيه</span>
+        </div>
+        <div class="btn-group">
+          <button class="btn" id="expand-all">فتح الكل</button>
+          <button class="btn gold" id="collapse-all">طي الكل</button>
+        </div>
+      </div>
+
+      <!-- الباب الأول -->
+      <article class="chapter-card open">
+        <button class="chapter-header" type="button">
+          <span class="chapter-title">الباب الأول: المد أحكامه وأنواعه</span>
+          <span class="chapter-meta">
+            <span class="page-tag">ص 80 – 103</span>
+            <span class="chevron">▼</span>
+          </span>
+        </button>
+        <div class="chapter-body">
+          <div class="tree">
+            <div class="node">
+              <h3>تعريف المد والقصر وحروفه <span class="page-tag">ص 81–82</span></h3>
+              <ul>
+                <li><strong>المد لغة:</strong> الزيادة والمط. <strong>اصطلاحاً:</strong> إطالة زمن الصوت بحرف من حروف المد الثلاثة.</li>
+                <li><strong>القصر لغة:</strong> الحبس والمنع. <strong>اصطلاحاً:</strong> إثبات حرف المد من غير زيادة على الطبيعي.</li>
+                <li><strong>حروف المد (3):</strong> الألف الساكنة بعد فتح <span class="ayah">قَالَ</span>، الواو الساكنة بعد ضم <span class="ayah">يَقُولُ</span>، الياء الساكنة بعد كسر <span class="ayah">قِيلَ</span>. وتجتمع في <span class="ayah">نُوحِيهَا</span>.</li>
+                <li><strong>حرفا اللين (2):</strong> الواو والياء الساكنتان المفتوح ما قبلهما مثل: <span class="ayah">خَوْفٍ</span>، <span class="ayah">خَيْرٍ</span>.</li>
+              </ul>
+            </div>
+
+            <div class="node">
+              <h3>المد الأصلي (الطبيعي) والحرفي <span class="page-tag">ص 82–83</span></h3>
+              <ul>
+                <li><strong>تعريفه:</strong> الذي لا تقوم ذات حرف المد إلا به ولا يتوقف على سبب (همز أو سكون).</li>
+                <li><strong>حكمه ومقداره:</strong> واجب، حركتان. مثال: <span class="ayah">يَحْيَىٰ</span>، <span class="ayah">نُوحِيهَا</span>.</li>
+                <li><strong>الحرفي الطبيعي:</strong> في فواتح السور التي هجاؤها على حرفين ثانيهما حرف مد، مجموعه: <strong>(حَيٌّ طَهُرَ)</strong>، مثال: <span class="ayah">طه</span> (حركتان).</li>
+              </ul>
+            </div>
+
+            <div class="node">
+              <h3>ملحقات المد الطبيعي <span class="page-tag">ص 83–86</span></h3>
+              <ul>
+                <li><strong>مد التمكين:</strong> ياءان أولاهما مشددة مكسورة والثانية ساكنة، مقداره حركتان، مثل: <span class="ayah">حُيِّيتُم</span>، <span class="ayah">النَّبِيِّينَ</span>.</li>
+                <li><strong>مد العوض:</strong> إبدال التنوين المنصوب وقفاً ألفاً (حركتان) مثل: <span class="ayah">غَفُورًا رَّحِيمًا</span>. <strong>الاستثناء:</strong> التاء المربوطة المنونة يُوقف عليها بالهاء الساكنة مثل: <span class="ayah">زَكَاةً</span>.</li>
+                <li><strong>مد الصلة الصغرى:</strong> إشباع هاء الضمير بين متحركين (بغير همز بعدها)، حركتان وصلاً، مثل: <span class="ayah">وَلَا تَأْخُذُهُ سِنَةٌ</span>.</li>
+                <li><strong>الاستثناءات لحفص:</strong> <span class="ayah">يَرْضَهُ لَكُمْ</span> [الزمر: 7] بضم الهاء بلا صلة، و<span class="ayah">وَيَخْلُدْ فِيهِ مُهَانًا</span> [الفرقان: 69] بالصلة رغم سكون ما قبلها.</li>
+              </ul>
+            </div>
+
+            <div class="node">
+              <h3>الفرعي بسبب الهمز <span class="page-tag">ص 87–91</span></h3>
+              <ul>
+                <li><strong>المتصل الواجب:</strong> الهمز بعد المد في كلمة واحدة. مقداره عند حفص من الشاطبية <strong>4 حركات</strong>. مثال: <span class="ayah">أُولَٰئِكَ</span>.</li>
+                <li><strong>المنفصل الجائز:</strong> المد آخر كلمة والهمز أول التالية (4 حركات من الشاطبية). أقسامه: حقيقي <span class="ayah">تَوْفِيقِي إِلَّا</span>، وحكمي <span class="ayah">هَٰؤُلَاءِ</span>. ويلحق به <strong>الصلة الكبرى</strong>: <span class="ayah">عِندَهُ إِلَّا</span>.</li>
+                <li><strong>مد البدل:</strong> تقدم الهمز على المد (حركتان، جائز). قسماه: <strong>أصلي</strong> <span class="ayah">ءَامَنُوا</span> / <span class="ayah">أُوتُوا</span>، و<strong>شبيه بالبدل</strong> <span class="ayah">الْقُرْءَانُ</span> / <span class="ayah">مُتَّكِئِينَ</span>.</li>
+                <li><strong>حالات البدل (4):</strong> ثابت وصلاً ووقفاً، وصلاً لا وقفاً، وقفاً لا وصلاً، في الابتداء فقط <span class="ayah">اؤْتُمِنَ</span>.</li>
+              </ul>
+            </div>
+
+            <div class="node">
+              <h3>الفرعي بسبب السكون العارض <span class="page-tag">ص 92–93</span></h3>
+              <ul>
+                <li><strong>العارض للسكون:</strong> حرف مد بعده حرف متحرك سُكّن للوقف. حكمه: الجواز (2، 4، 6 حركات). مثال: <span class="ayah">وَعِبَادُ الرَّحْمَٰنِ</span>.</li>
+                <li><strong>مد اللين العارض:</strong> حرف لين (و/ي ساكنتان بعد فتح) قبل الحرف الأخير الموقوف عليه. جائز (2، 4، 6 حركات) وقفاً. مثال: <span class="ayah">خَوْفٍ</span>، <span class="ayah">الْقَوْمِ</span>.</li>
+              </ul>
+            </div>
+
+            <div class="node">
+              <h3>المد اللازم ومد الفرق وفواتح السور <span class="page-tag">ص 93–99</span></h3>
+              <ul>
+                <li><strong>كلمي مثقل (6 حركات):</strong> سكون أصلي مدغم في كلمة، مثل: <span class="ayah">الضَّالِّينَ</span>، <span class="ayah">الْحَاقَّةُ</span>.</li>
+                <li><strong>كلمي مخفف (6 حركات):</strong> سكون أصلي غير مدغم في كلمة: <span class="ayah">ءَالْـَٰٔنَ</span> [يونس: 51، 91] فقط.</li>
+                <li><strong>حرفي مثقل:</strong> <span class="ayah">الم</span>، <span class="ayah">طسم</span>. <strong>حرفي مخفف:</strong> <span class="ayah">ص</span>، <span class="ayah">ق</span>، <span class="ayah">الر</span>.</li>
+                <li><strong>فواتح السور (14 حرفاً: نص حكيم له سر قاطع):</strong> <strong>سنقص لكم</strong> (6 حركات)، <strong>العين</strong> في <span class="ayah">كهيعص</span> / <span class="ayah">عسق</span> (4 أو 6)، <strong>حي طهر</strong> (2)، <strong>الألف</strong> (لا مد فيه). وفي <span class="ayah">الم اللَّهُ</span> [آل عمران]: المد مقدم، والقصر جائز.</li>
+                <li><strong>مد الفرق:</strong> 3 كلمات (<span class="ayah">ءَالذَّكَرَيْنِ</span>، <span class="ayah">ءَالْـَٰٔنَ</span>، <span class="ayah">ءَاللَّهُ</span>) بالإبدال 6 حركات (المقدم) أو التسهيل بلا مد.</li>
+              </ul>
+            </div>
+
+            <div class="node">
+              <h3>أحكام المد ومراتبه وقاعدتاه <span class="page-tag">ص 100–103</span></h3>
+              <ul>
+                <li><strong>أحكام المد:</strong> لازم (اتفاق على المد والمقدار)، واجب (اتفاق على المد واختلاف في المقدار: المتصل)، جائز (اختلاف في المد والمقدار).</li>
+                <li><strong>مراتب المدود (من الأقوى للأضعف):</strong> لازم ← متصل ← عارض للسكون ← منفصل ← بدل ← طبيعي ثم لين.</li>
+                <li><strong>القاعدة الأولى (أقوى السببين):</strong> إذا اجتمع سببان عُمل بالأقوى، نحو <span class="ayah">ءَامِّينَ</span> (لازم لا بدل)، <span class="ayah">وَجَاءُو أَبَاهُمْ</span> (منفصل لا بدل).</li>
+                <li><strong>القاعدة الثانية:</strong> المد في نظيره كمثله (توحيد مقدار المد في القراءة الواحدة).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- الباب الثاني -->
+      <article class="chapter-card">
+        <button class="chapter-header" type="button">
+          <span class="chapter-title">الباب الثاني: الحروف وأقسامها ومخارجها وألقابها</span>
+          <span class="chapter-meta">
+            <span class="page-tag">ص 107 – 126</span>
+            <span class="chevron">▼</span>
+          </span>
+        </button>
+        <div class="chapter-body">
+          <div class="tree">
+            <div class="node">
+              <h3>تعريف الحرف والمخرج <span class="page-tag">ص 107، 111</span></h3>
+              <ul>
+                <li><strong>الحرف لغة:</strong> الطرف. <strong>اصطلاحاً:</strong> الصوت المعتمد على مخرج محقق أو مقدر.</li>
+                <li><strong>الصوت والنفس:</strong> هواء بتموج مسموع = صوت، بلا تموج = نفس.</li>
+                <li><strong>المخرج المحقق:</strong> يعتمد على جزء معين من الحلق أو اللسان أو الشفتين. <strong>المقدر:</strong> لا يعتمد على موضع معين (الجوف والغنة).</li>
+              </ul>
+            </div>
+
+            <div class="node">
+              <h3>أقسام الحروف والحركات <span class="page-tag">ص 107–110</span></h3>
+              <ul>
+                <li><strong>الحروف الأصلية:</strong> 28 حرفاً (+ حروف المد واللين).</li>
+                <li><strong>الحروف الفرعية:</strong> الهمزة المسهلة (<span class="ayah">أَعْجَمِيٌّ</span>)، الألف الممالة (<span class="ayah">مَجْرَاهَا</span>)، الألف المفخمة، اللام المفخمة (<span class="ayah">اللَّهِ</span>)، الصاد المشمة صوت الزاي (<span class="ayah">الصِّرَاطِ</span> لحمزة)، الياء المشمة صوت الواو (<span class="ayah">قِيلَ</span> للكسائي وهشام)، وصفة الغنة.</li>
+                <li><strong>الحركات:</strong> أصلية (فتحة، ضمة، كسرة)، فرعية (مُمالة، مُشمّة).</li>
+              </ul>
+            </div>
+
+            <div class="node">
+              <h3>مذاهب عدد المخارج الخاصة <span class="page-tag">ص 112–113</span></h3>
+              <ul>
+                <li><strong>17 مخرجاً:</strong> ابن الجزري وجمهور المتأخرين (أثبت الجوف).</li>
+                <li><strong>16 مخرجاً:</strong> سيبويه ومكي والداني والشاطبي (أسقطوا الجوف).</li>
+                <li><strong>14 مخرجاً:</strong> الفراء وقطرب والجرمي (أسقطوا الجوف وجمعوا ل ن ر في مخرج واحد).</li>
+              </ul>
+            </div>
+
+            <div class="node">
+              <h3>المخارج العامة الخمسة <span class="page-tag">ص 114–124</span></h3>
+              <ul>
+                <li><strong>الجوف (1 مخرج):</strong> خلاء الحلق والفم، لحروف المد الثلاثة.</li>
+                <li><strong>الحلق (3 مخارج، 6 حروف):</strong> أقصى (ء، هـ)، وسط (ع، ح)، أدنى (غ، خ).</li>
+                <li><strong>اللسان (10 مخارج، 18 حرفاً):</strong> أقصى (ق، ك)، وسط (ج، ش، ي غير المدية)، حافتاه (ض، ل)، طرفه (ن، ر، ط د ت، ظ ذ ث، ص ز س).</li>
+                <li><strong>الشفتان (2 مخرج، 4 حروف):</strong> باطن السفلى مع العليا (ف)، الشفتان (م، ب، و غير المدية).</li>
+                <li><strong>الخيشوم:</strong> أعلى الأنف، لمخرج الغنة.</li>
+              </ul>
+            </div>
+
+            <div class="node">
+              <h3>ألقاب الحروف التسعة (الخليل) <span class="page-tag">ص 125–126</span></h3>
+              <ul>
+                <li><strong>الجوفية/الهوائية:</strong> حروف المد الثلاثة.</li>
+                <li><strong>الحلقية:</strong> ء هـ ع ح غ خ. <strong>اللهوية:</strong> ق ك.</li>
+                <li><strong>الشجرية:</strong> ج ش ي غير المدية والضاد. <strong>الذلقية:</strong> ل ن ر.</li>
+                <li><strong>النطعية:</strong> ط د ت. <strong>الأسلية:</strong> ص ز س.</li>
+                <li><strong>اللثوية:</strong> ظ ذ ث. <strong>الشفوية:</strong> ف ب م و غير المدية.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- الباب الثالث -->
+      <article class="chapter-card">
+        <button class="chapter-header" type="button">
+          <span class="chapter-title">الباب الثالث: صفات الحروف</span>
+          <span class="chapter-meta">
+            <span class="page-tag">ص 131 – 147</span>
+            <span class="chevron">▼</span>
+          </span>
+        </button>
+        <div class="chapter-body">
+          <div class="tree">
+            <div class="node">
+              <h3>التعريف والأقسام <span class="page-tag">ص 131–132</span></h3>
+              <ul>
+                <li><strong>الصفة اصطلاحاً:</strong> كيفية تصاحب الحرف عند النطق به وتميزه عن غيره.</li>
+                <li><strong>العارضة:</strong> لا تلازم الحرف (التفخيم والترقيق، أحكام النون والميم، المد والقصر، التحريك والسكون والسكت).</li>
+                <li><strong>اللازمة:</strong> لا تنفك عن الحرف، عددها <strong>17 صفة</strong> عند ابن الجزري.</li>
+              </ul>
+            </div>
+
+            <div class="node">
+              <h3>اللازمة ذات الأضداد (5 أزواج) <span class="page-tag">ص 133–137</span></h3>
+              <ul>
+                <li><strong>الهمس (فَحَثَّهُ شَخْصٌ سَكَتْ):</strong> جريان النفس × <strong>الجهر:</strong> انحباس النفس.</li>
+                <li><strong>الشدة (أَجِدْ قَطٍ بَكَتْ):</strong> انحباس الصوت × <strong>الرخاوة:</strong> جريان الصوت، وبينهما <strong>التوسط (لِنْ عُمَرْ)</strong>.</li>
+                <li><strong>الاستعلاء (خُصَّ ضَغْطٍ قِظْ)</strong> × <strong>الاستفال</strong>.</li>
+                <li><strong>الإطباق (ص ض ط ظ)</strong> × <strong>الانفتاح</strong>.</li>
+                <li><strong>الإذلاق (فَرَّ مِنْ لُبٍّ)</strong> × <strong>الإصمات</strong> (ثقل النطق).</li>
+              </ul>
+            </div>
+
+            <div class="node">
+              <h3>اللازمة التي لا ضد لها (7 صفات) <span class="page-tag">ص 138–143</span></h3>
+              <ul>
+                <li><strong>القلقلة (قُطْبُ جَدٍّ):</strong> صغرى (وسط الكلمة)، وسطى (موقوف عليه مخفف)، كبرى (موقوف عليه مشدد <span class="ayah">الْحَقُّ</span>). أعلاها الطاء، أوسطها ج ق، أدناها ب د.</li>
+                <li><strong>التفشي:</strong> الشين (انتشار الهواء في الفم).</li>
+                <li><strong>الاستطالة:</strong> الضاد (امتداد الصوت من آخر حافة اللسان لأولها).</li>
+                <li><strong>الصفير:</strong> ص ز س.</li>
+                <li><strong>التكرير:</strong> الراء (يُخفى ولا يُعدم بالكلية).</li>
+                <li><strong>اللين:</strong> الواو والياء الساكنتان المفتوح ما قبلهما.</li>
+                <li><strong>الانحراف:</strong> اللام والراء.</li>
+              </ul>
+            </div>
+
+            <div class="node">
+              <h3>صفات أخرى وتقسيم القوة والضعف <span class="page-tag">ص 144–147</span></h3>
+              <ul>
+                <li><strong>الصفات الأخرى (مكي):</strong> الغنة، الخفاء (الهاء وحروف المد)، الإمالة (<span class="ayah">مَجْرَاهَا</span>)، الهتف/الجرس (للهمزة بدلاً من القلقلة).</li>
+                <li><strong>القوية:</strong> الجهر، الشدة، الاستعلاء، الإطباق، القلقلة، الصفير، التفشي، الاستطالة، الانحراف، التكرير، الغنة.</li>
+                <li><strong>الضعيفة:</strong> الهمس، الرخاوة، الاستفال، الانفتاح، اللين، الخفاء.</li>
+                <li><strong>المتوسطة:</strong> البينية (ولا يُوصف الإصمات والإذلاق بقوة ولا ضعف).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- الباب الرابع -->
+      <article class="chapter-card">
+        <button class="chapter-header" type="button">
+          <span class="chapter-title">الباب الرابع: التفخيم والترقيق</span>
+          <span class="chapter-meta">
+            <span class="page-tag">ص 153 – 163</span>
+            <span class="chevron">▼</span>
+          </span>
+        </button>
+        <div class="chapter-body">
+          <div class="tree">
+            <div class="node">
+              <h3>التعريف وأقسام الحروف <span class="page-tag">ص 153</span></h3>
+              <ul>
+                <li><strong>التفخيم:</strong> تسمين صوت الحرف حتى يملأ الفم صداه. <strong>الترقيق:</strong> تنحيف صوت الحرف.</li>
+                <li><strong>مفخمة دائماً:</strong> حروف الاستعلاء (خُصَّ ضَغْطٍ قِظْ)، وترتيبها قوة: ط، ض، ص، ظ، ق، غ، خ.</li>
+                <li><strong>تُفخم أحياناً وتُرقق أحياناً:</strong> الألف، لام لفظ الجلالة، الراء، غنة الإخفاء.</li>
+                <li><strong>مرققة دائماً:</strong> باقي حروف الاستفال.</li>
+              </ul>
+            </div>
+
+            <div class="node">
+              <h3>مراتب التفخيم والتفخيم النسبي <span class="page-tag">ص 154–155</span></h3>
+              <ul>
+                <li><strong>المراتب الخمس:</strong> (1) مفتوح بعده ألف <span class="ayah">طَالُوتَ</span>، (2) مفتوح <span class="ayah">طَبَعَ</span>، (3) مضموم <span class="ayah">طُبِعَ</span>، (4) ساكن <span class="ayah">يَطْبَعُ</span>، (5) مكسور <span class="ayah">طِبَاقًا</span>.</li>
+                <li><strong>التفخيم النسبي:</strong> الغين والخاء المكسورتان (<span class="ayah">خِيفَةً</span>) أو الساكنتان بعد كسر (<span class="ayah">إِخْوَانًا</span>) هما في أدنى مراتب التفخيم، لا مرققتان.</li>
+              </ul>
+            </div>
+
+            <div class="node">
+              <h3>الألف ولام لفظ الجلالة وغنة الإخفاء <span class="page-tag">ص 156–157، 162–163</span></h3>
+              <ul>
+                <li><strong>الألف المدية:</strong> تتبع ما قبلها تفخيماً وترقيقاً (<span class="ayah">خَالِدِينَ</span> / <span class="ayah">جَاءَ</span>).</li>
+                <li><strong>لام اسم الجلالة:</strong> تُفخم بعد فتح أو ضم (<span class="ayah">عَبْدُ اللَّهِ</span>) أو عند البدء بها. وتُرقق بعد كسر أصلي (<span class="ayah">بِاللَّهِ</span>) أو عارض (<span class="ayah">قُلِ اللَّهُمَّ</span>).</li>
+                <li><strong>غنة الإخفاء:</strong> تتبع ما بعدها تفخيماً وترقيقاً (<span class="ayah">انطَلِقُوا</span> مفخمة / <span class="ayah">أَنفُسَكُمْ</span> مرققة).</li>
+              </ul>
+            </div>
+
+            <div class="node">
+              <h3>أحكام الراء (تفخيم / ترقيق / وجهان) <span class="page-tag">ص 158–162</span></h3>
+              <ul>
+                <li><strong>التفخيم (8 حالات):</strong> مفتوحة/مضمومة، ساكنة وسطاً بعد فتح/ضم، بعد كسر عارض (<span class="ayah">ارْجِعْ</span>)، بعد كسر أصلي منفصل (<span class="ayah">رَبِّ ارْحَمْهُمَا</span>)، ساكنة بعد كسر وقبل استعلاء مفتوح (<span class="ayah">لَبِالْمِرْصَادِ</span>)، متطرفة ساكنة بعد فتح/ضم، أو بعد ألف/واو، أو بالروم وهي مضمومة.</li>
+                <li><strong>الترقيق (6 حالات):</strong> مكسورة، ساكنة بعد كسر أصلي ليس بعدها استعلاء (<span class="ayah">فِرْعَوْنَ</span>)، متطرفة بعد كسر أصلي، بعد ياء مدية/لينة (<span class="ayah">خَيْرٍ</span>)، بالروم وهي مكسورة، مُمالة (<span class="ayah">مَجْرَاهَا</span>).</li>
+                <li><strong>الوجهان (الترقيق مقدم):</strong> <span class="ayah">فِرْقٍ</span> وصلاً، <span class="ayah">عَيْنَ الْقِطْرِ</span>، <span class="ayah">فَأَسْرِ</span>، <span class="ayah">يَسْرِ</span>.</li>
+                <li><strong>الوجهان (التفخيم مقدم):</strong> <span class="ayah">مِصْرَ</span> (غير المنونة) وقفاً.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- التبويب الثاني: بنك الأسئلة -->
+    <section id="quiz" class="panel">
+      <div class="quiz-stats">
+        <div class="stat-box">
+          <span class="num" id="stat-answered">0 / 45</span>
+          <span class="label">الأسئلة المجابة</span>
+        </div>
+        <div class="stat-box ok">
+          <span class="num" id="stat-correct">0</span>
+          <span class="label">إجابات صحيحة</span>
+        </div>
+        <div class="stat-box bad">
+          <span class="num" id="stat-wrong">0</span>
+          <span class="label">إجابات خاطئة</span>
+        </div>
+        <div class="stat-box">
+          <span class="num" id="stat-percent">0%</span>
+          <span class="label">النسبة المئوية</span>
+        </div>
+      </div>
+
+      <div class="progress-wrap" aria-label="نسبة التقدم">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <div class="controls-row">
+        <div class="filter-bar" style="margin-bottom: 0;">
+          <button class="filter-btn active" data-filter="all">جميع الأبواب (45)</button>
+          <button class="filter-btn" data-filter="1">الباب الأول: المد</button>
+          <button class="filter-btn" data-filter="2">الباب الثاني: المخارج والألقاب</button>
+          <button class="filter-btn" data-filter="3">الباب الثالث: الصفات</button>
+          <button class="filter-btn" data-filter="4">الباب الرابع: التفخيم والترقيق</button>
+        </div>
+        <button class="btn gold" id="reset-quiz">🔄 إعادة الاختبار</button>
+      </div>
+
+      <div id="quiz-container"></div>
+    </section>
+  </main>
+
+  <footer>
+    منهاج الدارسين والإجازة ٢٠٢٦ — المستوى الثاني (التكميلي) | تطبيق تعليمي تفاعلي يعمل بالكامل دون اتصال خارجي
+  </footer>
+
+  <script>
+    // 1) عداد الزيارات التفاعلي (يزيد الرقم في كل مرة تُفتح فيها الصفحة حتى لنفس المستخدم)
+    (function initVisitorCounter() {
+      const storageKey = 'tajweed_level2_visit_count';
+      let count = parseInt(localStorage.getItem(storageKey) || '0', 10);
+      if (isNaN(count) || count < 0) count = 0;
+      count += 1;
+      localStorage.setItem(storageKey, String(count));
+      document.getElementById('visitor-count').textContent = count;
+    })();
+
+    // 2) التبديل بين التبويبات الرئيسية
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.panel');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        panels.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // 3) طي وفتح بطاقات الخريطة الذهنية
+    const chapterCards = document.querySelectorAll('.chapter-card');
+    chapterCards.forEach(card => {
+      card.querySelector('.chapter-header').addEventListener('click', () => {
+        card.classList.toggle('open');
+      });
+    });
+    document.getElementById('expand-all').addEventListener('click', () => {
+      chapterCards.forEach(c => c.classList.add('open'));
+    });
+    document.getElementById('collapse-all').addEventListener('click', () => {
+      chapterCards.forEach(c => c.classList.remove('open'));
+    });
+
+    // 4) بنك الأسئلة الشامل (45 سؤالاً تغطي جميع الأبواب الأربعة وأدق الاستثناءات)
+    const questions = [
+      // الباب الأول: المد (14 سؤالاً)
+      {
+        ch: 1, chName: 'الباب الأول: المد', page: 'ص 81',
+        q: 'ما معنى القصر لغةً واصطلاحاً؟',
+        opts: ['الزيادة والمط', 'الحبس والمنع، وإثبات حرف المد بلا زيادة على الطبيعي', 'إسقاط حرف المد وصلاً', 'النطق بحرف اللين بمقدار 4 حركات'],
+        ans: 1,
+        exp: 'القصر لغةً الحبس والمنع، واصطلاحاً إثبات حرف المد من غير زيادة على مقدار المد الطبيعي (حركتين).'
+      },
+      {
+        ch: 1, chName: 'الباب الأول: المد', page: 'ص 81',
+        q: 'في أي كلمة قرآنية اجتمعت حروف المد الثلاثة بشروطها؟',
+        opts: ['قُرَيْشٍ', 'نُوحِيهَا', 'خَوْفٍ', 'يَلْوُونَ'],
+        ans: 1,
+        exp: 'تجتمع حروف المد الثلاثة (الواو بعد ضم، الياء بعد كسر، الألف بعد فتح) في قوله تعالى: (نُوحِيهَا).'
+      },
+      {
+        ch: 1, chName: 'الباب الأول: المد', page: 'ص 83',
+        q: 'تُجمع حروف المد الحرفي الطبيعي في فواتح السور في عبارة:',
+        opts: ['سَنَقُصُّ لَكُمْ', 'حَيٌّ طَهُرَ', 'خُصَّ ضَغْطٍ قِظْ', 'قُطْبُ جَدٍّ'],
+        ans: 1,
+        exp: 'المد الحرفي الطبيعي يكون في الحروف المقطعة التي هجاؤها على حرفين ثانيهما حرف مد، وهي مجموعة في (حيٌّ طَهُرَ) وتُمد حركتين.'
+      },
+      {
+        ch: 1, chName: 'الباب الأول: المد', page: 'ص 84',
+        q: 'يُستثنى من مد العوض عند الوقف:',
+        opts: ['الألف المقصورة المنونة', 'الهمزة المتطرفة المنونة', 'التاء المربوطة المنونة بالفتح', 'الراء المنونة بالفتح'],
+        ans: 2,
+        exp: 'يُستثنى من مد العوض التاء المربوطة المنونة نحو (زَكَاةً)، فيُوقف عليها بالهاء الساكنة لا بالألف.'
+      },
+      {
+        ch: 1, chName: 'الباب الأول: المد', page: 'ص 86',
+        q: 'ما حكم الهاء في قوله تعالى: ﴿وَيَرْضَهُ لَكُمْ﴾ [الزمر: 7] لحفص؟',
+        opts: ['تُمد صلة كبرى', 'تُمد صلة صغرى حركتين', 'تُقرأ بضم الهاء دون صلة', 'تُسكن الهاء وصلاً'],
+        ans: 2,
+        exp: 'رغم وقوع هاء الضمير بين متحركين، استُثني لحفص (وَيَرْضَهُ لَكُمْ) فقرأها بضم الهاء دون صلة.'
+      },
+      {
+        ch: 1, chName: 'الباب الأول: المد', page: 'ص 86',
+        q: 'الكلمة الوحيدة التي وصلها حفص بياء الصلة رغم سكون ما قبل الهاء هي:',
+        opts: ['فَأَلْقِهْ إِلَيْهِمْ', 'وَيَخْلُدْ فِيهِ مُهَانًا', 'يَعْلَمْهُ اللَّهُ', 'لَهُ الْمُلْكُ'],
+        ans: 1,
+        exp: 'قوله تعالى: (وَيَخْلُدْ فِيهِ مُهَانًا) [الفرقان: 69] استُثنيت لحفص بالتلقي والمشافهة، فوصلها بياء صلة بمقدار حركتين.'
+      },
+      {
+        ch: 1, chName: 'الباب الأول: المد', page: 'ص 88',
+        q: 'ما مقدار المد الواجب المتصل عند حفص من طريق الشاطبية؟',
+        opts: ['حركتان', '4 حركات (التوسط)', '6 حركات فقط', '3 حركات'],
+        ans: 1,
+        exp: 'مقدار المد الواجب المتصل عند حفص من طريق الشاطبية هو التوسط (4 حركات)، ويُجوز 6 حركات إذا كان الهمز متطرفاً موقوفاً عليه.'
+      },
+      {
+        ch: 1, chName: 'الباب الأول: المد', page: 'ص 89–90',
+        q: 'يُسمى المد في كلمة ﴿هَٰؤُلَاءِ﴾ (في هاء التنبيه) مداً:',
+        opts: ['منفصلاً حقيقياً', 'منفصلاً حكمياً', 'متصلاً واجباً', 'لازماً كلمياً'],
+        ans: 1,
+        exp: 'المنفصل الحكمي هو ما كان متصلاً رسماً ومنفصلاً حكماً بعد هاء التنبيه أو ياء النداء، نحو (هَٰؤُلَاءِ) و(يَإِبْرَاهِيمُ).'
+      },
+      {
+        ch: 1, chName: 'الباب الأول: المد', page: 'ص 91',
+        q: 'الفرق بين مد البدل الأصلي والشبيه بالبدل أن حرف المد في الشبيه بالبدل:',
+        opts: ['مبدل من همز ساكن', 'حرف مد أصلي غير مبدل من همز', 'يقع دائماً في أول الكلمة', 'يُمد 6 حركات'],
+        ans: 1,
+        exp: 'حرف المد في البدل الأصلي مبدل من همز ساكن (ءَامَنُوا)، أما في الشبيه بالبدل فهو أصلي غير مبدل من همز مثل (الْقُرْءَانُ، مُتَّكِئِينَ).'
+      },
+      {
+        ch: 1, chName: 'الباب الأول: المد', page: 'ص 95',
+        q: 'الكلمة الوحيدة في القرآن الكريم للمد اللازم الكلمي المخفف هي:',
+        opts: ['الضَّالِّينَ', 'الْحَاقَّةُ', 'ءَالْـَٰٔنَ [يونس: 51، 91]', 'ءَالذَّكَرَيْنِ'],
+        ans: 2,
+        exp: 'لا يوجد في القرآن مثال للمد اللازم الكلمي المخفف إلا كلمة (ءَالْـَٰٔنَ) في موضعي سورة يونس [51، 91] على وجه الإبدال.'
+      },
+      {
+        ch: 1, chName: 'الباب الأول: المد', page: 'ص 96',
+        q: 'حرف (العين) في فاتحتي ﴿كهيعص﴾ و﴿عسق﴾ يجوز فيه:',
+        opts: ['حركتان فقط', 'الإشباع (6 حركات) وهو المقدم أو التوسط (4 حركات)', 'لا مد فيه', '3 أو 5 حركات'],
+        ans: 1,
+        exp: 'حرف العين ملحق بمد اللين لأن وسطه حرف لين (ياء ساكنة بعد فتح)، وفيه وجهان: الطول (6) وهو المقدم، أو التوسط (4).'
+      },
+      {
+        ch: 1, chName: 'الباب الأول: المد', page: 'ص 98',
+        q: 'عند وصل ﴿الم اللَّهُ﴾ في أول آل عمران، ما الوجه المقدم في الميم؟',
+        opts: ['القصر حركتان', 'المد المشبع (6 حركات) استصحاباً للأصل', 'التسهيل', 'الحذف'],
+        ans: 1,
+        exp: 'في الميم حال الوصل وجهان: المد المشبع (وهو المقدم) استصحاباً للأصل وعدم الاعتداد بالفتحة العارضة، أو القصر اعتداداً بها.'
+      },
+      {
+        ch: 1, chName: 'الباب الأول: المد', page: 'ص 99',
+        q: 'من كلمات مد الفرق الثلاث في القرآن:',
+        opts: ['ءَالذَّكَرَيْنِ، ءَالْـَٰٔنَ، ءَاللَّهُ', 'السَّمَاءُ، الْمَاءُ، بُرَءَاؤُا', 'أَعْجَمِيٌّ، مَجْرَاهَا، تَأْمَنَّا', 'الْحَاقَّةُ، الضَّالِّينَ، صَوَافَّ'],
+        ans: 0,
+        exp: 'مد الفرق يوجد في ثلاث كلمات فقط (كل منها مكررة مرتين): (ءَالذَّكَرَيْنِ، ءَالْـَٰٔنَ، ءَاللَّهُ)، والوجه المقدم الإبدال مع المد 6 حركات.'
+      },
+      {
+        ch: 1, chName: 'الباب الأول: المد', page: 'ص 101–102',
+        q: 'وفق قاعدة "أقوى السببين"، ما نوع المد في قوله تعالى: ﴿ءَامِّينَ﴾؟',
+        opts: ['مد بدل فقط', 'مد لازم كلمي مثقل (ويُلغى البدل)', 'مد عارض للسكون', 'مد منفصل'],
+        ans: 1,
+        exp: 'اجتمع سببان: السكون اللازم (قوي) والهمز المتقدم للبدل (ضعيف)، فيُعمل بالأقوى وهو اللازم الكلمي المثقل.'
+      },
+
+      // الباب الثاني: الحروف ومخارجها وألقابها (10 أسئلة)
+      {
+        ch: 2, chName: 'الباب الثاني: المخارج والألقاب', page: 'ص 107',
+        q: 'المخرج الذي لا يعتمد على موضع معين من الحلق أو اللسان أو الشفتين هو:',
+        opts: ['المخرج المحقق', 'المخرج المقدر', 'المخرج العام', 'المخرج الفرعي'],
+        ans: 1,
+        exp: 'المخرج المقدر هو الذي لا ينتهي إلى حيز معين، ويختص بحروف الجوف الثلاثة وكذلك الغنة.'
+      },
+      {
+        ch: 2, chName: 'الباب الثاني: المخارج والألقاب', page: 'ص 108',
+        q: 'مثال الألف الممالة حصراً عند حفص هو قوله تعالى:',
+        opts: ['أَعْجَمِيٌّ', 'مَجْرَاهَا [هود: 41]', 'الصَّلَاةَ', 'ءَاللَّهُ'],
+        ans: 1,
+        exp: 'الألف الممالة (بين الألف والياء) تقع حصراً عند حفص في كلمة (مَجْرَاهَا) [هود: 41].'
+      },
+      {
+        ch: 2, chName: 'الباب الثاني: المخارج والألقاب', page: 'ص 108',
+        q: 'أي مما يلي يُعد من الحروف الفرعية؟',
+        opts: ['الباء الساكنة', 'الهمزة المسهلة في ﴿أَعْجَمِيٌّ﴾', 'الدال المشددة', 'السين المفتوحة'],
+        ans: 1,
+        exp: 'الهمزة المسهلة تتردد بين الهمزة والألف، لذا تُعد من الحروف الفرعية وتنطق بين بين.'
+      },
+      {
+        ch: 2, chName: 'الباب الثاني: المخارج والألقاب', page: 'ص 112',
+        q: 'كم عدد المخارج الخاصة على مذهب الإمام ابن الجزري وجمهور المتأخرين؟',
+        opts: ['14 مخرجاً', '16 مخرجاً', '17 مخرجاً', '20 مخرجاً'],
+        ans: 2,
+        exp: 'مذهب ابن الجزري وجمهور القراء المتأخرين أن المخارج الخاصة 17 مخرجاً (بإثبات الجوف).'
+      },
+      {
+        ch: 2, chName: 'الباب الثاني: المخارج والألقاب', page: 'ص 112',
+        q: 'مَن هم الذين ذهبوا إلى أن المخارج الخاصة 16 مخرجاً وأسقطوا الجوف؟',
+        opts: ['سيبويه والداني والشاطبي', 'الفراء وقطرب والجرمي', 'ابن الجزري وحده', 'أهل الكوفة فقط'],
+        ans: 0,
+        exp: 'ذهب سيبويه وابن كيسان ومكي والداني والشاطبي إلى أنها 16 مخرجاً، وأسقطوا الجوف ووزعوا حروفه.'
+      },
+      {
+        ch: 2, chName: 'الباب الثاني: المخارج والألقاب', page: 'ص 115–116',
+        q: 'ما الحروف التي تخرج من وسط الحلق؟',
+        opts: ['الهمزة والهاء', 'العين والحاء المهملتان', 'الغين والخاء المعجمتان', 'القاف والكاف'],
+        ans: 1,
+        exp: 'يخرج من وسط الحلق العين والحاء المهملتان، والعين أقرب إلى أقصى الحلق من الحاء.'
+      },
+      {
+        ch: 2, chName: 'الباب الثاني: المخارج والألقاب', page: 'ص 118–119',
+        q: 'يخرج حرف الضاد من:',
+        opts: ['وسط اللسان', 'طرف اللسان مع الثنايا', 'إحدى حافتي اللسان مع أصول الأضراس العليا', 'أقصى اللسان'],
+        ans: 2,
+        exp: 'تخرج الضاد من إحدى حافتي اللسان مع أصول الأضراس العليا (من الضاحك حتى الناجذ)، وخروجها من اليسرى أيسر.'
+      },
+      {
+        ch: 2, chName: 'الباب الثاني: المخارج والألقاب', page: 'ص 122–123',
+        q: 'تخرج الفاء من:',
+        opts: ['انطباق الشفتين', 'باطن الشفة السفلى مع أطراف الثنايا العليا', 'طرف اللسان مع الثنايا السفلى', 'الخيشوم'],
+        ans: 1,
+        exp: 'المخرج الأول من الشفتين هو باطن الشفة السفلى مع أطراف الثنايا العليا، ويخرج منه حرف الفاء.'
+      },
+      {
+        ch: 2, chName: 'الباب الثاني: المخارج والألقاب', page: 'ص 125',
+        q: 'تُلقَّب حروف (اللام والنون والراء) بـ:',
+        opts: ['النطعية', 'الذلقية', 'الأسلية', 'اللثوية'],
+        ans: 1,
+        exp: 'لُقبت (ل، ن، ر) بالذلقية لخفتها وذلاقتها وخروجها من ذلق اللسان (طرفه).'
+      },
+      {
+        ch: 2, chName: 'الباب الثاني: المخارج والألقاب', page: 'ص 126',
+        q: 'تُلقَّب حروف (الطاء والدال والتاء) بـ:',
+        opts: ['الشجرية', 'اللهوية', 'النطعية', 'الحلقية'],
+        ans: 2,
+        exp: 'لُقبت (ط، د، ت) بالنطعية لمجاورة مخرجها نطْع الحنك (سقف الغار المحزز).'
+      },
+
+      // الباب الثالث: صفات الحروف (11 سؤالاً)
+      {
+        ch: 3, chName: 'الباب الثالث: الصفات', page: 'ص 132',
+        q: 'أي مما يلي يُعد من الصفات العارضة لا اللازمة؟',
+        opts: ['الهمس', 'القلقلة', 'التفخيم والترقيق والمد والقصر', 'الاستطالة'],
+        ans: 2,
+        exp: 'الصفات العارضة لا تلازم الحرف، مثل التفخيم والترقيق، أحكام النون والميم، المد والقصر، التحريك والسكون والسكت.'
+      },
+      {
+        ch: 3, chName: 'الباب الثالث: الصفات', page: 'ص 133',
+        q: 'حروف صفة الهمس (جريان النفس) مجموعة في:',
+        opts: ['أَجِدْ قَطٍ بَكَتْ', 'فَحَثَّهُ شَخْصٌ سَكَتْ', 'لِنْ عُمَرْ', 'فَرَّ مِنْ لُبٍّ'],
+        ans: 1,
+        exp: 'حروف الهمس عشرة يجمعها قول: (فَحَثَّهُ شَخْصٌ سَكَتْ)، وضده الجهر.'
+      },
+      {
+        ch: 3, chName: 'الباب الثالث: الصفات', page: 'ص 134–135',
+        q: 'ما حروف صفة التوسط (البينية) بين الشدة والرخاوة؟',
+        opts: ['قُطْبُ جَدٍّ', 'لِنْ عُمَرْ', 'خُصَّ ضَغْطٍ قِظْ', 'ص ض ط ظ'],
+        ans: 1,
+        exp: 'حروف التوسط (البينية) خمسة مجموعة في (لِنْ عُمَرْ)، حيث لا ينحبس الصوت تماماً ولا يجري تماماً.'
+      },
+      {
+        ch: 3, chName: 'الباب الثالث: الصفات', page: 'ص 136',
+        q: 'حروف الإطباق الأربعة هي:',
+        opts: ['ص، ض، ط، ظ', 'ق، غ، خ، ط', 'س، ز، ص، ش', 'ف، ر، م، ن'],
+        ans: 0,
+        exp: 'حروف الإطباق أربعة وهي: الطاء، والضاد، والصاد، والظاء، وهي أقوى حروف الاستعلاء.'
+      },
+      {
+        ch: 3, chName: 'الباب الثالث: الصفات', page: 'ص 137',
+        q: 'حروف صفة الإذلاق مجموعة في:',
+        opts: ['فَرَّ مِنْ لُبٍّ', 'لِنْ عُمَرْ', 'أَجِدْ قَطٍ بَكَتْ', 'قُطْبُ جَدٍّ'],
+        ans: 0,
+        exp: 'حروف الإذلاق ستة يجمعها (فَرَّ مِنْ لُبٍّ)، وضده الإصمات.'
+      },
+      {
+        ch: 3, chName: 'الباب الثالث: الصفات', page: 'ص 139',
+        q: 'ما نوع القلقلة في الوقف على كلمة ﴿الْحَقُّ﴾؟',
+        opts: ['قلقلة صغرى', 'قلقلة وسطى', 'قلقلة كبرى', 'لا قلقلة فيها'],
+        ans: 2,
+        exp: 'إذا كان حرف القلقلة مشدداً موقوفاً عليه في آخر الكلمة نحو (الْحَقُّ، وَتَبَّ) تكون القلقلة كبرى.'
+      },
+      {
+        ch: 3, chName: 'الباب الثالث: الصفات', page: 'ص 139',
+        q: 'أعلى حروف القلقلة مرتبة من حيث القوة هو:',
+        opts: ['الباء', 'الدال', 'الطاء', 'القاف'],
+        ans: 2,
+        exp: 'مراتب القلقلة ثلاث: أعلاها الطاء، وأوسطها الجيم والقاف، وأدناها الباء والدال.'
+      },
+      {
+        ch: 3, chName: 'الباب الثالث: الصفات', page: 'ص 140',
+        q: 'الحرف الذي يتصف بصفة التفشي (انتشار الهواء في الفم) هو:',
+        opts: ['الصاد', 'الشين', 'الضاد', 'الراء'],
+        ans: 1,
+        exp: 'التفشي صفة لازمة لا ضد لها، وتختص بحرف الشين وحده.'
+      },
+      {
+        ch: 3, chName: 'الباب الثالث: الصفات', page: 'ص 141',
+        q: 'الحرف الذي يتصف بصفة الاستطالة هو:',
+        opts: ['الطاء', 'الضاد', 'الصاد', 'اللام'],
+        ans: 1,
+        exp: 'الاستطالة (امتداد الصوت من آخر حافة اللسان إلى أولها) تختص بحرف الضاد وحده.'
+      },
+      {
+        ch: 3, chName: 'الباب الثالث: الصفات', page: 'ص 142–143',
+        q: 'ما الصفة التي تجمع اللام والراء فقط؟',
+        opts: ['الصفير', 'الانحراف', 'اللين', 'التفشي'],
+        ans: 1,
+        exp: 'الانحراف (ميل الحرف عن مخرجه) له حرفان هما اللام والراء.'
+      },
+      {
+        ch: 3, chName: 'الباب الثالث: الصفات', page: 'ص 144–145',
+        q: 'ما الصفة التي تُوصف بها الهمزة بدلاً من القلقلة عند مكي بن أبي طالب؟',
+        opts: ['الخفاء', 'الهتف أو الجرس', 'التكرير', 'الاستطالة'],
+        ans: 1,
+        exp: 'لأن العرب تستقبح صوت القلقلة في الهمز، كان بديلها صفة الهتف أو الجرس (التصويت القوي).'
+      },
+
+      // الباب الرابع: التفخيم والترقيق (10 أسئلة)
+      {
+        ch: 4, chName: 'الباب الرابع: التفخيم والترقيق', page: 'ص 153',
+        q: 'ما أقوى حروف الاستعلاء في التفخيم؟',
+        opts: ['الخاء', 'الغين', 'الطاء', 'القاف'],
+        ans: 2,
+        exp: 'ترتيب حروف الاستعلاء من حيث قوة التفخيم: الطاء، ثم الضاد، ثم الصاد، ثم الظاء، ثم القاف، ثم الغين، ثم الخاء.'
+      },
+      {
+        ch: 4, chName: 'الباب الرابع: التفخيم والترقيق', page: 'ص 154',
+        q: 'أي مما يلي يمثل المرتبة الأولى من مراتب التفخيم؟',
+        opts: ['طَبَعَ', 'طَالُوتَ', 'طُبِعَ', 'طِبَاقًا'],
+        ans: 1,
+        exp: 'المرتبة الأولى في التفخيم هي أن يكون حرف الاستعلاء مفتوحاً وبعده ألف مثل (طَالُوتَ، الضَّالِّينَ).'
+      },
+      {
+        ch: 4, chName: 'الباب الرابع: التفخيم والترقيق', page: 'ص 155',
+        q: 'ما حكم الغين والخاء المكسورتين أو الساكنتين بعد كسر (نحو ﴿خِيفَةً﴾، ﴿إِخْوَانًا﴾)؟',
+        opts: ['مرققتان كحروف الاستفال', 'مفخمتان تفخيماً نسبياً (أدنى مراتب التفخيم)', 'في المرتبة الأولى', 'تُقلقلان'],
+        ans: 1,
+        exp: 'هذا هو التفخيم النسبي: الغين والخاء تبقيان مفخمتين في أدنى مراتب التفخيم ولا يُقال إنهما مرققتان.'
+      },
+      {
+        ch: 4, chName: 'الباب الرابع: التفخيم والترقيق', page: 'ص 156',
+        q: 'الألف المدية من حيث التفخيم والترقيق:',
+        opts: ['مفخمة دائماً', 'مرققة دائماً', 'تتبع ما قبلها تفخيماً وترقيقاً', 'تتبع ما بعدها'],
+        ans: 2,
+        exp: 'الألف حرف مطاوع يتبع ما قبله؛ فيفخم بعد الاستعلاء (خَالِدِينَ) ويرقق بعد الاستفال (جَاءَ).'
+      },
+      {
+        ch: 4, chName: 'الباب الرابع: التفخيم والترقيق', page: 'ص 157',
+        q: 'تُرقق لام اسم الجلالة في قوله تعالى: ﴿قُلِ اللَّهُمَّ﴾ بسبب:',
+        opts: ['أنها بعد فتح', 'أنها بعد كسر عارض', 'أنها بعد ضم', 'أنها في بداية الآية'],
+        ans: 1,
+        exp: 'تُرقق لام اسم الجلالة إذا وقعت بعد كسر أصلي (بِاللَّهِ) أو كسر عارض مثل (قُلِ اللَّهُمَّ).'
+      },
+      {
+        ch: 4, chName: 'الباب الرابع: التفخيم والترقيق', page: 'ص 158',
+        q: 'ما حكم الراء في قوله تعالى: ﴿رَبِّ ارْحَمْهُمَا﴾؟',
+        opts: ['مرققة لأن قبلها كسراً أصلياً', 'مفخمة لأن الكسر الأصلي منفصل عنها', 'يجوز فيها الوجهان', 'مفخمة لأنها مفتوحة'],
+        ans: 1,
+        exp: 'تُفخم الراء الساكنة إذا كان قبلها كسر أصلي منفصل عنها في كلمة أخرى نحو (رَبِّ ارْحَمْهُمَا).'
+      },
+      {
+        ch: 4, chName: 'الباب الرابع: التفخيم والترقيق', page: 'ص 159',
+        q: 'ما حكم الراء في قوله تعالى: ﴿لَبِالْمِرْصَادِ﴾؟',
+        opts: ['مرققة', 'مفخمة لأن بعدها حرف استعلاء مفتوح في كلمة واحدة', 'يجوز الوجهان والترقيق مقدم', 'مُمالة'],
+        ans: 1,
+        exp: 'تُفخم الراء الساكنة إذا كان قبلها كسر أصلي وبعدها حرف استعلاء مفتوح في نفس الكلمة مثل (فِرْقَةٍ، لَبِالْمِرْصَادِ، قِرْطَاسٍ).'
+      },
+      {
+        ch: 4, chName: 'الباب الرابع: التفخيم والترقيق', page: 'ص 160–161',
+        q: 'في كلمة ﴿فِرْقٍ﴾ [الشعراء: 63] حال الوصل:',
+        opts: ['التفخيم قولاً واحداً', 'الترقيق قولاً واحداً', 'يجوز الوجهان والترقيق مقدم في الأداء', 'لا يجوز الوقف عليها'],
+        ans: 2,
+        exp: 'في (فِرْقٍ) وصلاً وبالروم يجوز الوجهان، والترقيق هو المقدم في الأداء لوقوع الراء بين كسرتين.'
+      },
+      {
+        ch: 4, chName: 'الباب الرابع: التفخيم والترقيق', page: 'ص 162',
+        q: 'عند الوقف على كلمة ﴿مِصْرَ﴾ غير المنونة:',
+        opts: ['الترقيق مقدم', 'التفخيم مقدم في الأداء', 'التفخيم قولاً واحداً', 'الترقيق قولاً واحداً'],
+        ans: 1,
+        exp: 'يجوز في (مِصْرَ) وقفاً الوجهان، والتفخيم هو المقدم في الأداء نظراً للوصل (لأن الراء مفتوحة).'
+      },
+      {
+        ch: 4, chName: 'الباب الرابع: التفخيم والترقيق', page: 'ص 162–163',
+        q: 'غنة الإخفاء الحقيقي تتبع ما بعدها، لذا في ﴿انطَلِقُوا﴾ تكون الغنة:',
+        opts: ['مرققة', 'مفخمة', 'مظهرة', 'مُمالة'],
+        ans: 1,
+        exp: 'لأن الطاء من حروف الاستعلاء المفخمة، تُفخم غنة الإخفاء في (انطَلِقُوا)، وتُرقق قبل المستفل نحو (أَنفُسَكُمْ).'
+      }
+    ];
+
+    let currentFilter = 'all';
+    const userAnswers = {}; // key: index in questions array
+
+    const quizContainer = document.getElementById('quiz-container');
+    const statAnswered = document.getElementById('stat-answered');
+    const statCorrect = document.getElementById('stat-correct');
+    const statWrong = document.getElementById('stat-wrong');
+    const statPercent = document.getElementById('stat-percent');
+    const progressFill = document.getElementById('progress-fill');
+
+    function updateStats() {
+      const answeredKeys = Object.keys(userAnswers);
+      const answered = answeredKeys.length;
+      let correct = 0;
+      let wrong = 0;
+      answeredKeys.forEach(idx => {
+        if (userAnswers[idx] === questions[idx].ans) correct++;
+        else wrong++;
+      });
+      const total = questions.length;
+      const pct = total ? Math.round((correct / total) * 100) : 0;
+      statAnswered.textContent = `${answered} / ${total}`;
+      statCorrect.textContent = correct;
+      statWrong.textContent = wrong;
+      statPercent.textContent = `${pct}%`;
+      progressFill.style.width = `${Math.round((answered / total) * 100)}%`;
+    }
+
+    function renderQuiz() {
+      quizContainer.innerHTML = '';
+      questions.forEach((item, idx) => {
+        if (currentFilter !== 'all' && String(item.ch) !== currentFilter) return;
+
+        const card = document.createElement('div');
+        card.className = 'q-card';
+
+        const chosen = userAnswers[idx];
+        const isAnswered = chosen !== undefined;
+
+        const optsHtml = item.opts.map((opt, oIdx) => {
+          let cls = 'opt-btn';
+          if (isAnswered) {
+            if (oIdx === item.ans) cls += ' correct';
+            else if (oIdx === chosen) cls += ' wrong';
+          }
+          return `<button type="button" class="${cls}" data-q="${idx}" data-o="${oIdx}" ${isAnswered ? 'disabled' : ''}>${opt}</button>`;
+        }).join('');
+
+        let expHtml = '';
+        if (isAnswered) {
+          const isOk = chosen === item.ans;
+          expHtml = `
+            <div class="explanation show ${isOk ? 'is-correct' : 'is-wrong'}">
+              <div class="exp-header">
+                <span>${isOk ? '✅ إجابة صحيحة!' : '❌ إجابة غير صحيحة — الإجابة الصحيحة موضحة بالأخضر'}</span>
+                <span class="page-tag">${item.page}</span>
+              </div>
+              <div><strong>كيف طلع الجواب:</strong> ${item.exp}</div>
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="q-top">
+            <span class="q-num">سؤال ${idx + 1}</span>
+            <span class="q-chapter">${item.chName}</span>
+          </div>
+          <div class="q-text">${item.q}</div>
+          <div class="options">${optsHtml}</div>
+          ${expHtml}
+        `;
+        quizContainer.appendChild(card);
+      });
+
+      quizContainer.querySelectorAll('.opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qIdx = parseInt(btn.dataset.q, 10);
+          const oIdx = parseInt(btn.dataset.o, 10);
+          userAnswers[qIdx] = oIdx;
+          updateStats();
+          renderQuiz();
+        });
+      });
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderQuiz();
+      });
+    });
+
+    document.getElementById('reset-quiz').addEventListener('click', () => {
+      for (const k in userAnswers) delete userAnswers[k];
+      updateStats();
+      renderQuiz();
+    });
+
+    // التشغيل الأولي
+    updateStats();
+    renderQuiz();
+  </script>
+</body>
+</html>
